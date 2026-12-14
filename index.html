@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bogʻcha toʻlovlari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f3;--card:#ffffff;--ink:#14302f;--muted:#5f7775;--line:#d9e5e3;
+  --brand:#17706a;--brand-ink:#ffffff;--sun:#f4b942;
+  --ok:#2a9461;--ok-bg:#dff3e8;--bad:#c9473f;--bad-bg:#fbe5e2;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1c1b;--card:#182827;--ink:#e6f0ef;--muted:#93aaa8;--line:#2b4140;
+  --brand:#4fc1b6;--brand-ink:#0b1514;--ok:#58c88e;--ok-bg:#1b3a2b;--bad:#ef8279;--bad-bg:#40221f;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button,input{font:inherit;color:inherit}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+.box{max-width:420px;margin:8vh auto 0;background:var(--card);border-radius:18px;padding:24px;border:1px solid var(--line)}
+h1{font-size:1.5rem;margin:0 0 4px;font-weight:800}
+h2{font-size:1.1rem;margin:0 0 8px;font-weight:800}
+p{margin:6px 0;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line)}
+.btn.full{width:100%;margin-top:16px}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.small{padding:8px 12px;font-size:.85rem}
+.link{background:none;border:0;color:var(--brand);font-weight:700;cursor:pointer;padding:6px 0}
+.err{color:var(--bad);font-weight:600;min-height:1.2em;margin-top:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.top h1{font-size:1.25rem;overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 2px;font-size:.82rem;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.month{display:flex;align-items:center;justify-content:space-between}
+.month strong{font-size:1.15rem;font-weight:800}
+.month button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:1.2rem;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:1.05rem;font-weight:800}
+.stats span{font-size:.78rem;color:var(--muted)}
+.k-ok{color:var(--ok)}.k-bad{color:var(--bad)}
+.filters{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.filters button{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer}
+.filters button.on{background:var(--sun);border-color:var(--sun);color:#2b2100}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .info{flex:1;min-width:0}
+.row .nm{font-weight:800;overflow-wrap:anywhere}
+.row .sub{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:.75rem;font-weight:800;border-radius:99px;padding:2px 9px;margin-top:4px;background:var(--bad-bg);color:var(--bad)}
+.row.paid .badge{background:var(--ok-bg);color:var(--ok)}
+.row.partial .badge{background:#fdf0cf;color:#8a5a00}
+.row.partial .tick{border-color:var(--sun);color:var(--ink)}
+.mrow{padding:10px 0;border-bottom:1px solid var(--line)}.mrow:last-child{border-bottom:0}
+.bar{height:8px;border-radius:4px;margin-top:5px;min-width:2px}.bar.ok{background:var(--ok)}.bar.bad{background:var(--bad)}
+select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.tick{flex:none;width:52px;height:52px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);font-size:1.5rem;font-weight:800;cursor:pointer;color:#fff}
+.row.paid .tick{background:var(--ok);border-color:var(--ok)}
+.edit{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;padding:8px;font-size:1.1rem}
+.empty{text-align:center;color:var(--muted);padding:20px 8px}
+.code{font-size:1.6rem;font-weight:800;letter-spacing:.18em;background:var(--bg);border-radius:12px;padding:12px;text-align:center;margin:8px 0}
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.acts{display:flex;gap:8px;margin-top:16px}.acts .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:20}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var MONTHS=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+var $app=document.getElementById("app");
+
+function h(tag,attrs){
+  var e=document.createElement(tag);
+  Object.keys(attrs||{}).forEach(function(k){
+    var v=attrs[k];
+    if(k==="class")e.className=v;
+    else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v);
+  });
+  Array.prototype.slice.call(arguments,2).forEach(function add(c){
+    if(Array.isArray(c))return c.forEach(add);
+    if(c==null||c===false)return;
+    e.append(c.nodeType?c:document.createTextNode(String(c)));
+  });
+  return e;
+}
+function money(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" soʻm"}
+function startOfMonth(d){return new Date(d.getFullYear(),d.getMonth(),1)}
+function mk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01"}
+var toastT;
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3200)}
+function mount(node){$app.textContent="";$app.append(node)}
+function errText(e){
+  var m=(e&&e.message)||"";
+  if(/Invalid login/i.test(m))return "Email yoki parol notoʻgʻri.";
+  if(/already registered|already been registered/i.test(m))return "Bu email bilan hisob allaqachon bor.";
+  if(/Password should be/i.test(m))return "Parol kamida 6 ta belgidan iborat boʻlsin.";
+  if(/bad_code/.test(m))return "Kod notoʻgʻri. Qayta tekshirib koʻring.";
+  if(/already_member/.test(m))return "Siz allaqachon bogʻchaga qoʻshilgansiz.";
+  if(/rate limit/i.test(m))return "Juda koʻp urinish. Birozdan soʻng qayta urinib koʻring.";
+  return "Xatolik yuz berdi. Internetni tekshirib, qayta urinib koʻring.";
+}
+
+var cfg=window.APP_CONFIG||{};
+if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||/PASTE_/.test(cfg.SUPABASE_URL)){
+  mount(h("div",{class:"box"},h("h1",{},"Sozlash kerak"),h("p",{},"config.js faylida Supabase maʼlumotlarini kiriting (README.md ga qarang).")));
+  return;
+}
+var sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+var S={session:null,me:null,kg:null,children:[],pay:[],st:{},members:[],exp:[],loading:false,timer:null,year:new Date().getFullYear(),month:startOfMonth(new Date()),filter:"all",q:"",view:"pay",channel:null};
+var ui={};
+
+sb.auth.onAuthStateChange(function(ev,session){
+  S.session=session;
+  if(ev==="TOKEN_REFRESHED")return;
+  setTimeout(route,0);
+});
+
+function cleanup(){clearInterval(S.timer);if(S.channel){sb.removeChannel(S.channel);S.channel=null}S.me=null;S.kg=null;S.children=[];S.pay=[];S.st={};S.members=[];S.exp=[]}
+
+async function route(){
+  if(!S.session){cleanup();renderAuth("login");return}
+  mount(h("div",{class:"box"},h("p",{},"Yuklanmoqda…")));
+  var r=await sb.from("members").select("role,full_name,kindergarten_id,kindergartens(name)").eq("user_id",S.session.user.id).maybeSingle();
+  if(r.error){toast(errText(r.error));renderAuth("login");return}
+  if(!r.data){renderOnboard();return}
+  S.me=r.data;
+  S.kg={id:r.data.kindergarten_id,name:r.data.kindergartens.name,code:""};
+  S.view="pay";
+  await loadAll();
+  renderApp();
+  subscribe();
+}
+
+/* ---------- Auth ---------- */
+function renderAuth(mode){
+  var signup=mode==="signup";
+  var email=h("input",{type:"email",required:true,autocomplete:"email",id:"em"});
+  var pass=h("input",{type:"password",required:true,minlength:"6",autocomplete:signup?"new-password":"current-password",id:"pw"});
+  var err=h("div",{class:"err",role:"alert"});
+  var btn=h("button",{class:"btn full",type:"submit"},signup?"Roʻyxatdan oʻtish":"Kirish");
+  var form=h("form",{onsubmit:async function(e){
+    e.preventDefault();err.textContent="";btn.disabled=true;
+    var res=signup?await sb.auth.signUp({email:email.value.trim(),password:pass.value}):await sb.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
+    btn.disabled=false;
+    if(res.error){err.textContent=errText(res.error);return}
+    if(signup&&!res.data.session){err.style.color="var(--ok)";err.textContent="Emailingizga tasdiqlash xati yuborildi. Havolani bosing, soʻng kiring."}
+  }},
+    h("label",{for:"em"},"Email"),email,
+    h("label",{for:"pw"},"Parol"),pass,
+    err,btn);
+  mount(h("div",{class:"box"},
+    h("h1",{},"Bogʻcha toʻlovlari"),
+    h("p",{},signup?"Yangi hisob yarating":"Hisobingizga kiring"),
+    form,
+    h("button",{class:"link",type:"button",onclick:function(){renderAuth(signup?"login":"signup")}},signup?"Hisobingiz bormi? Kirish":"Hisobingiz yoʻqmi? Roʻyxatdan oʻtish")
+  ));
+}
+
+/* ---------- Onboarding ---------- */
+function renderOnboard(){
+  var myName=h("input",{required:true,maxlength:"60",id:"mn",autocomplete:"name"});
+  var kgName=h("input",{maxlength:"80",id:"kn"});
+  var code=h("input",{maxlength:"12",id:"cd",autocapitalize:"characters"});
+  var err=h("div",{class:"err",role:"alert"});
+  async function run(fn,args){
+    err.textContent="";
+    if(!myName.value.trim()){err.textContent="Ismingizni kiriting.";myName.focus();return}
+    var r=await sb.rpc(fn,args());
+    if(r.error){err.textContent=errText(r.error);return}
+    route();
+  }
+  mount(h("div",{class:"box"},
+    h("h1",{},"Xush kelibsiz"),
+    h("p",{},"Avval ismingizni kiriting, soʻng bogʻcha yarating yoki mavjudiga qoʻshiling."),
+    h("label",{for:"mn"},"Ismingiz"),myName,
+    h("div",{class:"card",style:"margin-top:16px"},
+      h("h2",{},"Yangi bogʻcha yaratish"),
+      h("label",{for:"kn"},"Bogʻcha nomi"),kgName,
+      h("button",{class:"btn full",type:"button",onclick:function(){
+        if(!kgName.value.trim()){err.textContent="Bogʻcha nomini kiriting.";kgName.focus();return}
+        run("create_kindergarten",function(){return{kg_name:kgName.value,my_name:myName.value}});
+      }},"Yaratish")),
+    h("div",{class:"card"},
+      h("h2",{},"Mavjud bogʻchaga qoʻshilish"),
+      h("p",{},"Kodni bogʻcha rahbaridan oling."),
+      h("label",{for:"cd"},"Kod"),code,
+      h("button",{class:"btn full ghost",type:"button",onclick:function(){
+        if(!code.value.trim()){err.textContent="Kodni kiriting.";code.focus();return}
+        run("join_kindergarten",function(){return{code:code.value,my_name:myName.value}});
+      }},"Qoʻshilish")),
+    err,
+    h("button",{class:"link",type:"button",onclick:function(){sb.auth.signOut()}},"Chiqish")
+  ));
+}
+
+/* ---------- Data ---------- */
+function isAdmin(){return !!S.me&&S.me.role==="admin"}
+function sum(a,f){return a.reduce(function(s,x){return s+(Number(f(x))||0)},0)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var CATS=[["salary","Ish haqi"],["food","Oziq-ovqat"],["rent","Ijara"],["utilities","Kommunal xizmatlar"],["supplies","Jihoz va oʻyinchoqlar"],["repair","Taʼmirlash"],["other","Boshqa"]];
+function catName(k){var f=CATS.filter(function(c){return c[0]===k})[0];return f?f[1]:k}
+var STX={paid:"Toʻlandi",partial:"Qisman",unpaid:"Toʻlanmagan"};
+function fld(id,label,el){el.id=id;return [h("label",{for:id},label),el]}
+function dlgShow(d){d.addEventListener("close",function(){d.remove()});document.body.append(d);d.showModal()}
+function monthLabel(){return S.month.getFullYear()+"-yil "+MONTHS[S.month.getMonth()]}
+
+async function loadAll(){
+  if(isAdmin()){var c=await sb.from("kg_secrets").select("join_code").eq("kindergarten_id",S.kg.id).maybeSingle();if(c.data)S.kg.code=c.data.join_code}
+  await Promise.all([loadChildren(),loadPay(),loadMembers()]);
+}
+async function loadChildren(){
+  var r=await sb.from("children").select("id,name,parent_name,phone").eq("kindergarten_id",S.kg.id).order("name");
+  if(r.error){toast(errText(r.error));return}
+  var fees={};
+  if(isAdmin()){var f=await sb.from("child_fees").select("child_id,fee").eq("kindergarten_id",S.kg.id);(f.data||[]).forEach(function(x){fees[x.child_id]=Number(x.fee)||0})}
+  S.children=r.data.map(function(c){return{id:c.id,name:c.name,parent:c.parent_name||"",phone:c.phone||"",fee:fees[c.id]||0}});
+}
+async function loadPay(){
+  var m=mk(S.month);
+  if(isAdmin()){
+    var r=await sb.from("payments").select("id,child_id,amount,paid_at").eq("kindergarten_id",S.kg.id).eq("month",m).order("paid_at");
+    if(r.error){toast(errText(r.error));return}
+    if(m===mk(S.month))S.pay=r.data;
+  }else{
+    var s=await sb.rpc("month_status",{kg:S.kg.id,m:m});
+    if(s.error){toast(errText(s.error));return}
+    if(m===mk(S.month)){var map={};s.data.forEach(function(x){map[x.child_id]=x.status});S.st=map}
+  }
+}
+async function loadMembers(){
+  if(!isAdmin())return;
+  var r=await sb.from("members").select("user_id,role,full_name").eq("kindergarten_id",S.kg.id).order("created_at");
+  if(!r.error)S.members=r.data;
+}
+function paidOf(c){return sum(S.pay.filter(function(p){return p.child_id===c.id}),function(p){return p.amount})}
+function stOf(c){
+  if(!isAdmin())return S.st[c.id]||"unpaid";
+  var t=paidOf(c);return t===0?"unpaid":t>=c.fee?"paid":"partial";
+}
+function subscribe(){
+  if(S.channel)sb.removeChannel(S.channel);
+  var t;
+  function refresh(){clearTimeout(t);t=setTimeout(async function(){
+    await Promise.all([loadChildren(),loadPay(),loadMembers()]);
+    if(S.view==="pay")renderList();else if(S.view==="team")renderTeam();
+  },300)}
+  S.channel=sb.channel("kg-"+S.kg.id);
+  ["children","payments","members"].forEach(function(tb){
+    S.channel.on("postgres_changes",{event:"*",schema:"public",table:tb,filter:"kindergarten_id=eq."+S.kg.id},refresh);
+  });
+  S.channel.subscribe();
+}
+
+/* ---------- App shell ---------- */
+function renderApp(){
+  ui.view=h("div");
+  var defs=isAdmin()?[["pay","Toʻlovlar"],["exp","Xarajatlar"],["rep","Hisobot"],["team","Xodimlar"]]:[["pay","Toʻlovlar"]];
+  ui.tabs=defs.map(function(d){return h("button",{type:"button","data-v":d[0],onclick:function(){setView(d[0])}},d[1])});
+  mount(h("div",{class:"wrap"},
+    h("div",{class:"top"},h("h1",{},S.kg.name),h("button",{class:"btn ghost small",type:"button",onclick:function(){sb.auth.signOut()}},"Chiqish")),
+    defs.length>1?h("div",{class:"tabs"},ui.tabs):null,
+    ui.view));
+  setView("pay");
+  clearInterval(S.timer);
+  if(!isAdmin())S.timer=setInterval(function(){if(S.view==="pay"&&!document.hidden)loadPay().then(renderList)},25000);
+}
+function setView(v){
+  S.view=v;
+  ui.tabs.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});
+  ui.view.textContent="";
+  ({pay:renderPay,exp:renderExp,rep:renderRep,team:renderTeam})[v]();
+}
+function monthBar(onChange){
+  var lab=h("strong",{},monthLabel());
+  function step(d){return function(){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+d,1);lab.textContent=monthLabel();onChange()}}
+  return h("div",{class:"card month"},h("button",{type:"button","aria-label":"Oldingi oy",onclick:step(-1)},"‹"),lab,h("button",{type:"button","aria-label":"Keyingi oy",onclick:step(1)},"›"));
+}
+
+/* ---------- Payments view ---------- */
+function renderPay(){
+  var adm=isAdmin();
+  ui.stats=adm?h("div",{class:"card stats"}):null;
+  ui.list=h("div");
+  var search=h("input",{type:"search",placeholder:"Ism boʻyicha qidirish",value:S.q,"aria-label":"Qidirish",oninput:function(e){S.q=e.target.value;renderList()}});
+  ui.fbtns=[["all","Hammasi"],["unpaid","Toʻlamagan"],["partial","Qisman"],["paid","Toʻlagan"]].map(function(f){
+    return h("button",{type:"button","data-f":f[0],onclick:function(){S.filter=f[0];renderList()}},f[1]);
+  });
+  ui.view.append(
+    monthBar(async function(){S.loading=true;renderList();await loadPay();S.loading=false;renderList()}),
+    ui.stats,
+    h("div",{class:"card"},search,h("div",{class:"filters"},ui.fbtns),ui.list),
+    adm?h("button",{class:"btn full",type:"button",onclick:function(){childDialog(null)}},"+ Bola qoʻshish"):null);
+  renderList();
+}
+function renderList(){
+  if(S.view!=="pay"||!ui.list)return;
+  var adm=isAdmin();
+  if(adm){
+    var exp=sum(S.children,function(c){return c.fee}),got=sum(S.pay,function(p){return p.amount});
+    ui.stats.textContent="";
+    ui.stats.append(
+      h("div",{},h("b",{},money(exp)),h("span",{},"Kutilgan")),
+      h("div",{},h("b",{class:"k-ok"},money(got)),h("span",{},"Toʻlangan")),
+      h("div",{},h("b",{class:"k-bad"},money(Math.max(0,exp-got))),h("span",{},"Qolgan")));
+  }
+  ui.fbtns.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-f")===S.filter)});
+  ui.list.textContent="";
+  if(S.loading){ui.list.append(h("div",{class:"empty"},"Yuklanmoqda…"));return}
+  var q=S.q.trim().toLowerCase();
+  var items=S.children.filter(function(c){
+    if(S.filter!=="all"&&S.filter!==stOf(c))return false;
+    return !q||c.name.toLowerCase().indexOf(q)>=0||c.parent.toLowerCase().indexOf(q)>=0;
+  });
+  if(!S.children.length){ui.list.append(h("div",{class:"empty"},adm?"Hali bolalar yoʻq. Pastdagi tugma orqali birinchi bolani qoʻshing.":"Hali bolalar yoʻq. Rahbar bola qoʻshishi kerak."));return}
+  if(!items.length){ui.list.append(h("div",{class:"empty"},"Hech narsa topilmadi."));return}
+  items.forEach(function(c){
+    var s=stOf(c),sub=[];
+    if(adm){var t=paidOf(c);sub.push(money(c.fee));if(t)sub.push("toʻlandi: "+money(t));if(s!=="paid")sub.push("qoldi: "+money(Math.max(0,c.fee-t)))}
+    else if(c.parent)sub.push(c.parent);
+    ui.list.append(h("div",{class:"row "+s},
+      h("div",{class:"info"},h("div",{class:"nm"},c.name),sub.length?h("div",{class:"sub"},sub.join(" · ")):null,h("span",{class:"badge"},STX[s])),
+      adm?h("button",{class:"edit",type:"button","aria-label":"Tahrirlash: "+c.name,onclick:function(){childDialog(c)}},"✎"):null,
+      h("button",{class:"tick",type:"button","aria-label":"Toʻlov kiritish: "+c.name,onclick:function(){payDialog(c)}},s==="paid"?"✓":"+")));
+  });
+}
+
+/* ---------- Payment dialog ---------- */
+function payDialog(c){
+  var adm=isAdmin(),mine=S.pay.filter(function(p){return p.child_id===c.id});
+  var tot=sum(mine,function(p){return p.amount}),left=Math.max(0,c.fee-tot);
+  var dlg=h("dialog"),err=h("div",{class:"err",role:"alert"});
+  var amt=h("input",{type:"number",min:"1",step:"1000",inputmode:"numeric",required:true,value:adm&&left>0?String(left):""});
+  var hist=adm&&mine.length?h("div",{class:"card"},mine.map(function(p){
+    return h("div",{class:"row"},
+      h("div",{class:"info"},h("div",{class:"nm"},money(p.amount)),h("div",{class:"sub"},new Date(p.paid_at).toLocaleDateString("en-GB"))),
+      h("button",{class:"edit",type:"button","aria-label":"Toʻlovni oʻchirish",onclick:async function(){
+        if(!confirm("Bu toʻlov oʻchirilsinmi?"))return;
+        var d=await sb.from("payments").delete().eq("id",p.id);
+        if(d.error){err.textContent=errText(d.error);return}
+        dlg.close();await loadPay();renderList();
+      }},"✕"));
+  })):null;
+  var form=h("form",{onsubmit:async function(e){
+    e.preventDefault();err.textContent="";
+    var v=parseFloat(amt.value);
+    if(isNaN(v)||v<=0){err.textContent="Summani toʻgʻri kiriting.";return}
+    var r=await sb.from("payments").insert({child_id:c.id,kindergarten_id:S.kg.id,month:mk(S.month),amount:v});
+    if(r.error){err.textContent=errText(r.error);return}
+    dlg.close();await loadPay();renderList();toast("Saqlandi");
+  }},
+    h("h2",{},c.name),
+    h("p",{},monthLabel()+(adm?" · toʻlov: "+money(c.fee)+" · toʻlangan: "+money(tot)+" · qolgan: "+money(left):"")),
+    hist,
+    fld("pa","Qancha toʻlov olindi (soʻm)?",amt),
+    err,
+    h("div",{class:"acts"},
+      h("button",{type:"button",class:"btn ghost",onclick:function(){dlg.close()}},"Bekor qilish"),
+      h("button",{type:"submit",class:"btn"},"Saqlash")),
+    adm?null:h("p",{},"Xato kiritsangiz, rahbarga ayting."));
+  dlg.append(form);dlgShow(dlg);amt.focus();
+}
+
+/* ---------- Child dialog (admin) ---------- */
+function childDialog(c){
+  var dlg=h("dialog"),err=h("div",{class:"err",role:"alert"});
+  var name=h("input",{required:true,maxlength:"80",value:c?c.name:""});
+  var parent=h("input",{maxlength:"80",value:c?c.parent:""});
+  var phone=h("input",{type:"tel",maxlength:"30",value:c?c.phone:""});
+  var fee=h("input",{type:"number",min:"0",step:"1000",inputmode:"numeric",required:true,value:c?String(c.fee):""});
+  var delBtn=null,armed=false;
+  if(c){
+    delBtn=h("button",{type:"button",class:"btn ghost",onclick:async function(){
+      if(!armed){armed=true;delBtn.textContent="Aniq oʻchirilsinmi?";delBtn.classList.remove("ghost");delBtn.classList.add("danger");return}
+      var r=await sb.from("children").delete().eq("id",c.id);
+      if(r.error){err.textContent=errText(r.error);return}
+      dlg.close();await loadChildren();await loadPay();renderList();
+    }},"Oʻchirish");
+  }
+  var form=h("form",{onsubmit:async function(e){
+    e.preventDefault();err.textContent="";
+    var f=parseFloat(fee.value);
+    if(!name.value.trim()||isNaN(f)||f<0){err.textContent="Ism va toʻlov summasini toʻgʻri kiriting.";return}
+    var row={name:name.value.trim(),parent_name:parent.value.trim()||null,phone:phone.value.trim()||null};
+    var r,id=c&&c.id;
+    if(c)r=await sb.from("children").update(row).eq("id",id);
+    else{r=await sb.from("children").insert(Object.assign({kindergarten_id:S.kg.id},row)).select("id").single();id=r.data&&r.data.id}
+    if(!r.error){var fr=await sb.from("child_fees").upsert({child_id:id,kindergarten_id:S.kg.id,fee:f});if(fr.error)r=fr}
+    if(r.error){err.textContent=errText(r.error);return}
+    dlg.close();await loadChildren();renderList();
+  }},
+    h("h2",{},c?"Maʼlumotni tahrirlash":"Yangi bola"),
+    fld("cn","Bolaning ismi",name),fld("cp","Ota-onasining ismi",parent),fld("cph","Telefon",phone),fld("cf","Oylik toʻlov (soʻm)",fee),
+    err,
+    h("div",{class:"acts"},
+      h("button",{type:"button",class:"btn ghost",onclick:function(){dlg.close()}},"Bekor qilish"),
+      h("button",{type:"submit",class:"btn"},"Saqlash")),
+    delBtn?h("div",{class:"acts"},delBtn):null);
+  dlg.append(form);dlgShow(dlg);name.focus();
+}
+
+/* ---------- Expenses (admin) ---------- */
+async function loadExp(){
+  var a=mk(S.month),b=mk(new Date(S.month.getFullYear(),S.month.getMonth()+1,1));
+  var r=await sb.from("expenses").select("id,spent_on,category,amount,note").eq("kindergarten_id",S.kg.id).gte("spent_on",a).lt("spent_on",b).order("spent_on",{ascending:false});
+  if(r.error){toast(errText(r.error));S.exp=[];return}
+  S.exp=r.data;
+}
+function renderExp(){
+  ui.expsum=h("div",{class:"card stats"});ui.explist=h("div");
+  ui.view.append(
+    monthBar(async function(){await loadExp();drawExp()}),
+    ui.expsum,
+    h("div",{class:"card"},h("h2",{},"Xarajatlar"),ui.explist),
+    h("button",{class:"btn full",type:"button",onclick:function(){expDialog()}},"+ Xarajat qoʻshish"));
+  loadExp().then(drawExp);
+}
+function drawExp(){
+  if(S.view!=="exp")return;
+  ui.expsum.textContent="";
+  ui.expsum.append(h("div",{style:"grid-column:1/-1"},h("b",{class:"k-bad"},money(sum(S.exp,function(x){return x.amount}))),h("span",{},"Shu oydagi xarajat")));
+  ui.explist.textContent="";
+  if(!S.exp.length){ui.explist.append(h("div",{class:"empty"},"Bu oyda xarajat kiritilmagan."));return}
+  S.exp.forEach(function(x){
+    ui.explist.append(h("div",{class:"row"},
+      h("div",{class:"info"},h("div",{class:"nm"},catName(x.category)+" · "+money(x.amount)),h("div",{class:"sub"},new Date(x.spent_on).toLocaleDateString("en-GB")+(x.note?" · "+x.note:""))),
+      h("button",{class:"edit",type:"button","aria-label":"Oʻchirish",onclick:async function(){
+        if(!confirm("Bu xarajat oʻchirilsinmi?"))return;
+        var d=await sb.from("expenses").delete().eq("id",x.id);
+        if(d.error){toast(errText(d.error));return}
+        await loadExp();drawExp();
+      }},"✕")));
+  });
+}
+function expDialog(){
+  var dlg=h("dialog"),err=h("div",{class:"err",role:"alert"});
+  var d=h("input",{type:"date",required:true,value:new Date().toISOString().slice(0,10)});
+  var cat=h("select",{},CATS.map(function(c){return h("option",{value:c[0]},c[1])}));
+  var amt=h("input",{type:"number",min:"1",step:"1000",inputmode:"numeric",required:true});
+  var note=h("input",{maxlength:"120"});
+  var form=h("form",{onsubmit:async function(e){
+    e.preventDefault();err.textContent="";
+    var v=parseFloat(amt.value);
+    if(isNaN(v)||v<=0){err.textContent="Summani toʻgʻri kiriting.";return}
+    var r=await sb.from("expenses").insert({kindergarten_id:S.kg.id,spent_on:d.value,category:cat.value,amount:v,note:note.value.trim()||null});
+    if(r.error){err.textContent=errText(r.error);return}
+    dlg.close();await loadExp();drawExp();
+  }},
+    h("h2",{},"Yangi xarajat"),
+    fld("xd","Sana",d),fld("xc","Turi",cat),fld("xa","Summa (soʻm)",amt),fld("xn","Izoh (ixtiyoriy)",note),
+    err,
+    h("div",{class:"acts"},
+      h("button",{type:"button",class:"btn ghost",onclick:function(){dlg.close()}},"Bekor qilish"),
+      h("button",{type:"submit",class:"btn"},"Saqlash")));
+  dlg.append(form);dlgShow(dlg);amt.focus();
+}
+
+/* ---------- Yearly report (admin) ---------- */
+function renderRep(){
+  ui.rep=h("div");
+  var lab=h("strong",{},S.year+"-yil");
+  function step(d){return function(){S.year+=d;lab.textContent=S.year+"-yil";drawRep()}}
+  ui.view.append(h("div",{class:"card month"},h("button",{type:"button","aria-label":"Oldingi yil",onclick:step(-1)},"‹"),lab,h("button",{type:"button","aria-label":"Keyingi yil",onclick:step(1)},"›")),ui.rep);
+  drawRep();
+}
+async function drawRep(){
+  var y=S.year,r=await sb.rpc("year_report",{kg:S.kg.id,y:y});
+  if(S.view!=="rep"||y!==S.year)return;
+  if(r.error){toast(errText(r.error));return}
+  var inc={},sp={},cat={};
+  r.data.forEach(function(x){var t=Number(x.total)||0;if(x.kind==="income")inc[x.key]=t;else if(x.kind==="spent")sp[x.key]=t;else cat[x.key]=t});
+  var ti=0,ts=0,mx=1,rows=[];
+  for(var i=1;i<=12;i++){var k=String(i).padStart(2,"0"),a=inc[k]||0,b=sp[k]||0;ti+=a;ts+=b;mx=Math.max(mx,a,b);rows.push([i-1,a,b])}
+  var profit=ti-ts;
+  ui.rep.textContent="";
+  ui.rep.append(
+    h("div",{class:"card stats"},
+      h("div",{},h("b",{class:"k-ok"},money(ti)),h("span",{},"Tushum")),
+      h("div",{},h("b",{class:"k-bad"},money(ts)),h("span",{},"Xarajat")),
+      h("div",{},h("b",{class:profit>=0?"k-ok":"k-bad"},money(profit)),h("span",{},"Foyda"))),
+    h("div",{class:"card"},h("h2",{},"Oylar boʻyicha"),rows.map(function(x){
+      return h("div",{class:"mrow"},
+        h("div",{class:"nm"},cap(MONTHS[x[0]])),
+        h("div",{class:"sub"},"Tushum: "+money(x[1])+" · Xarajat: "+money(x[2])),
+        h("div",{class:"bar ok",style:"width:"+(x[1]/mx*100)+"%"}),
+        h("div",{class:"bar bad",style:"width:"+(x[2]/mx*100)+"%"}));
+    })),
+    h("div",{class:"card"},h("h2",{},"Xarajat turlari"),
+      Object.keys(cat).length?Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}).map(function(k){
+        return h("div",{class:"row"},h("div",{class:"info nm"},catName(k)),h("div",{class:"nm"},money(cat[k])));
+      }):h("div",{class:"empty"},"Xarajat kiritilmagan.")));
+}
+
+/* ---------- Team (admin) ---------- */
+function renderTeam(){
+  var v=ui.view;v.textContent="";
+  v.append(h("div",{class:"card"},
+    h("h2",{},"Qoʻshilish kodi"),
+    h("p",{},"Xodimlar roʻyxatdan oʻtgach, shu kodni kiritib bogʻchaga qoʻshiladi. Xodimlar pul summalarini koʻrmaydi: faqat toʻlov kiritadi."),
+    h("div",{class:"code"},S.kg.code||"…"),
+    h("button",{class:"btn ghost full",type:"button",onclick:async function(){
+      try{await navigator.clipboard.writeText(S.kg.code);toast("Nusxalandi")}catch(e){toast("Kodni qoʻlda nusxalang")}
+    }},"Kodni nusxalash")));
+  var card=h("div",{class:"card"},h("h2",{},"Xodimlar"));
+  S.members.forEach(function(m){
+    var self=S.session&&m.user_id===S.session.user.id;
+    card.append(h("div",{class:"row"},
+      h("div",{class:"info"},h("div",{class:"nm"},m.full_name+(self?" (siz)":"")),h("div",{class:"sub"},m.role==="admin"?"Rahbar":"Xodim")),
+      !self?h("button",{class:"btn ghost small",type:"button",onclick:async function(){
+        if(!confirm(m.full_name+" ni olib tashlaysizmi?"))return;
+        var r=await sb.from("members").delete().eq("kindergarten_id",S.kg.id).eq("user_id",m.user_id);
+        if(r.error){toast(errText(r.error));return}
+        await loadMembers();renderTeam();
+      }},"Olib tashlash"):null));
+  });
+  v.append(card);
+}
+})();
+</script>
+</body>
+</html>
